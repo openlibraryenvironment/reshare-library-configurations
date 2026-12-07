@@ -228,7 +228,7 @@ export function cluster_transform(clusterStr) {
       let f = folio999[z];
       f.subfields.push({l: controlNumber});
       f.subfields.push({'9': sid});
-      mainBib.fields.push(f);
+      mainBib.fields.push({ '999': f });
     }
     let f999 = {
       ind1: '1',
