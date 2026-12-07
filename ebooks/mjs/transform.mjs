@@ -193,7 +193,7 @@ export function cluster_transform(clusterStr) {
 
     let lf = localFields[sid];
     let isSuppressed = false;
-    let folio999 = [];
+    let folio999;
     if (lf && lf.ils && lf.ils === 'FOLIO') {
       let ff999 = recFields['999'];
       if (ff999) {
@@ -204,7 +204,8 @@ export function cluster_transform(clusterStr) {
             if (subs.t && subs.t[0] === '1') {
               isSuppressed = true
             }
-            folio999.push(f)
+            delete subs.s;
+            folio999 = subs;
           }
         }
       }
@@ -224,11 +225,10 @@ export function cluster_transform(clusterStr) {
         controlNumber = (subs[sf]) ? subs[sf][0] : '';
       }
     }
-    for (let z = 0; z < folio999.length; z++) {
-      let f = folio999[z];
-      f.subfields.push({l: controlNumber});
-      f.subfields.push({'9': sid});
-      mainBib.fields.push({ '999': f });
+
+    if (folio999) {
+      let subs = [ { i: folio999.i[0], t: folio999.t[0], l: controlNumber, s: sid } ];
+      mainBib.fields.push({ '999': { ind1: 'f', ind2: 'f', subfields: subs } });
     }
     let f999 = {
       ind1: '1',
