@@ -203,6 +203,7 @@ export function cluster_transform(clusterStr) {
             if (subs.t && subs.t[0] === '1') {
               isSuppressed = true
             }
+            mainBib.fields.push({'999': f});
           }
         }
       }
